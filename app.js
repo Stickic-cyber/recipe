@@ -27,7 +27,9 @@ const state = {
     currentPage: 0,
     totalPages: 3,
     timers: [],
-    activeTimer: null
+    activeTimer: null,
+    isDemoMode: false,
+    demoData: null
 };
 
 // ==================== DOM 元素 ====================
@@ -39,6 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initEventListeners();
     initCamera();
     getLocationAndWeather();
+    loadDemoData();
 });
 
 function initElements() {
@@ -65,12 +68,15 @@ function initElements() {
     elements.difficultySelect = document.getElementById('difficulty');
     elements.cookingTimeSelect = document.getElementById('cooking-time');
 
-    // 天气
+    // 天气 - 紧凑布局
     elements.locationText = document.getElementById('location-text');
-    elements.weatherIcon = document.getElementById('weather-icon');
-    elements.weatherText = document.getElementById('weather-text');
-    elements.temperatureText = document.getElementById('temperature-text');
+    elements.weatherIconCompact = document.getElementById('weather-icon-compact');
+    elements.weatherTextCompact = document.getElementById('weather-text-compact');
+    elements.temperatureTextCompact = document.getElementById('temperature-text-compact');
     elements.refreshWeatherBtn = document.getElementById('refresh-weather');
+
+    // Demo 模式
+    elements.demoModeCheckbox = document.getElementById('demo-mode');
 
     // 按钮
     elements.generateRecipeBtn = document.getElementById('generate-recipe');
@@ -126,6 +132,9 @@ function initEventListeners() {
     // 天气刷新
     elements.refreshWeatherBtn.addEventListener('click', getLocationAndWeather);
 
+    // Demo 模式切换
+    elements.demoModeCheckbox.addEventListener('change', toggleDemoMode);
+
     // 生成食谱
     elements.generateRecipeBtn.addEventListener('click', generateRecipe);
 
@@ -157,6 +166,57 @@ function initEventListeners() {
             }
         }
     });
+}
+
+// ==================== Demo 数据加载 ====================
+async function loadDemoData() {
+    try {
+        const response = await fetch('demo.json');
+        const data = await response.json();
+        state.demoData = data;
+        console.log('Demo 数据加载成功');
+    } catch (error) {
+        console.error('加载 demo 数据失败:', error);
+    }
+}
+
+function toggleDemoMode() {
+    state.isDemoMode = elements.demoModeCheckbox.checked;
+    if (state.isDemoMode && state.demoData) {
+        // 填充 demo 数据到表单
+        fillDemoData();
+    }
+}
+
+function fillDemoData() {
+    if (!state.demoData) return;
+
+    const demo = state.demoData;
+
+    // 填充食材
+    elements.ingredientsInput.value = demo.input.ingredients;
+
+    // 填充偏好设置
+    elements.spicyCheckbox.checked = demo.input.preferences.spicy;
+    elements.notSpicyCheckbox.checked = demo.input.preferences.notSpicy;
+    elements.sweetCheckbox.checked = demo.input.preferences.sweet;
+    elements.sourCheckbox.checked = demo.input.preferences.sour;
+    elements.servingsDisplay.textContent = demo.input.preferences.servings;
+    state.preferences.servings = demo.input.preferences.servings;
+    elements.dietarySelect.value = demo.input.preferences.dietary;
+    elements.difficultySelect.value = demo.input.preferences.difficulty;
+    elements.cookingTimeSelect.value = demo.input.preferences.cookingTime;
+
+    // 填充天气信息
+    if (demo.weather) {
+        state.weather = {
+            temp: demo.weather.temperature,
+            description: demo.weather.description,
+            icon: demo.weather.icon
+        };
+        elements.locationText.textContent = '📍 ' + demo.weather.location;
+        updateWeatherDisplay();
+    }
 }
 
 // ==================== 相机功能 ====================
@@ -270,8 +330,8 @@ function getLocationAndWeather() {
     }
 
     elements.locationText.textContent = '📍 获取位置中...';
-    elements.weatherText.textContent = '加载中...';
-    elements.temperatureText.textContent = '';
+    elements.weatherTextCompact.textContent = '加载中';
+    elements.temperatureTextCompact.textContent = '';
 
     navigator.geolocation.getCurrentPosition(
         async (position) => {
@@ -281,7 +341,7 @@ function getLocationAndWeather() {
         },
         (error) => {
             console.error('获取位置失败:', error);
-            elements.locationText.textContent = '📍 位置获取失败';
+            elements.locationText.textContent = '📍 当前位置';
             state.weather = {
                 temp: 25,
                 description: '晴朗',
@@ -331,14 +391,32 @@ async function fetchWeather(lat, lon) {
 
 function updateWeatherDisplay() {
     if (state.weather) {
-        elements.weatherIcon.textContent = state.weather.icon;
-        elements.weatherText.textContent = state.weather.description;
-        elements.temperatureText.textContent = `${state.weather.temp}°C`;
+        elements.weatherIconCompact.textContent = state.weather.icon;
+        elements.weatherTextCompact.textContent = state.weather.description;
+        elements.temperatureTextCompact.textContent = `${state.weather.temp}°C`;
     }
 }
 
 // ==================== 生成食谱 ====================
 async function generateRecipe() {
+    // Demo 模式直接使用预设数据
+    if (state.isDemoMode && state.demoData) {
+        showPage('loading');
+        updateLoadingProgress(20, '加载演示食谱...');
+        await sleep(500);
+        updateLoadingProgress(50, '准备食材...');
+        await sleep(500);
+        updateLoadingProgress(80, '整理步骤...');
+        await sleep(500);
+        updateLoadingProgress(100, '完成！');
+
+        setTimeout(() => {
+            displayRecipe(state.demoData.recipe);
+            showPage('recipe-book');
+        }, 300);
+        return;
+    }
+
     const textIngredients = elements.ingredientsInput.value.trim();
 
     if (!textIngredients && !state.photoData) {
@@ -361,7 +439,7 @@ async function generateRecipe() {
 
         const allIngredients = [state.ingredients, detectedIngredients]
             .filter(s => s)
-            .join('、');
+            .join(',');
 
         updateLoadingProgress(50, '调配食谱...');
 
@@ -401,46 +479,6 @@ async function generateAIRecipe(ingredients) {
     const dietaryText = state.preferences.dietary ? `饮食限制：${state.preferences.dietary}` : '';
     const difficultyText = state.preferences.difficulty !== 'any' ? `难度要求：${state.preferences.difficulty}` : '';
     const timeText = state.preferences.cookingTime !== 'any' ? `时间要求：${state.preferences.cookingTime}` : '';
-
-    const prompt = `请根据以下信息生成一份个性化的中文食谱：
-
-【食材】${ingredients}
-
-【偏好设置】
-- 口味：${tastePrefs.join('、') || '无特殊偏好'}
-- 人数：${state.preferences.servings}人份
-${dietaryText ? '- ' + dietaryText : ''}
-${difficultyText ? '- ' + difficultyText : ''}
-${timeText ? '- ' + timeText : ''}
-
-【当前天气】${state.weather ? `${state.weather.icon} ${state.weather.description}，${state.weather.temp}°C` : '未知'}
-
-请生成一份完整的食谱，包含：
-1. 菜名（有创意且吸引人）
-2. 简介
-3. 所需食材清单（包含用量）
-4. 详细的烹饪步骤（每步包含预计用时）
-5. 小贴士
-
-请以 JSON 格式返回，格式如下：
-{
-    "title": "菜名",
-    "subtitle": "简介",
-    "coverEmoji": "表情符号",
-    "totalTime": 总时长（分钟，数字）,
-    "difficulty": "难度（简单/中等/困难）",
-    "servings": 人数，
-    "ingredients": ["食材 1（用量）", "食材 2（用量）"],
-    "steps": [
-        {
-            "number": 1,
-            "description": "步骤描述",
-            "time": 预计用时（分钟，没有则为 0）,
-            "timerLabel": "计时名称（如"炖煮"）"
-        }
-    ],
-    "tips": ["小贴士 1", "小贴士 2"]
-}`;
 
     // 模拟食谱数据
     await sleep(2000);
@@ -560,7 +598,7 @@ function displayRecipe(recipe) {
 
     // 为每两个步骤创建一页（左右各一个步骤）
     const stepsContainer = document.querySelector('.book-pages-container');
-    const stepsIntroPage = 2; // 封面 (0) + 食材/小贴士 (1) = 2 开始步骤页
+    const stepsIntroPage = 2;
 
     let stepPageIndex = stepsIntroPage;
     for (let i = 0; i < recipe.steps.length; i += 2) {
@@ -636,7 +674,7 @@ function displayRecipe(recipe) {
             <div class="page-inner">
                 <div class="completion-buttons">
                     <button id="share-recipe" class="btn btn-chinese-outline">分享食谱</button>
-                    <button id="new-recipe" class="btn btn-chinese-primary btn-large" onclick="goHome()">再做一道</button>
+                    <button id="new-recipe" class="btn btn-ink btn-large" onclick="goHome()">再做一道</button>
                 </div>
             </div>
         </div>
@@ -828,7 +866,6 @@ function goHome() {
         closeTimer();
     }
 
-    // 清除步骤页面
     document.querySelectorAll('.step-page-row').forEach(el => el.remove());
 
     showPage('home');

@@ -1,0 +1,92 @@
+{
+    "demoInfo": {
+        "name": "家常西红柿炒蛋 - 演示",
+        "description": "这是一个演示示例，展示从输入食材到完成烹饪的完整流程"
+    },
+    "input": {
+        "ingredients": "西红柿、鸡蛋、小葱",
+        "preferences": {
+            "spicy": false,
+            "notSpicy": true,
+            "sweet": false,
+            "sour": false,
+            "servings": 2,
+            "dietary": "",
+            "difficulty": "easy",
+            "cookingTime": "quick"
+        }
+    },
+    "weather": {
+        "location": "北京市",
+        "temperature": 22,
+        "description": "晴朗",
+        "icon": "☀️"
+    },
+    "recipe": {
+        "title": "家常西红柿炒蛋",
+        "subtitle": "酸甜可口，营养丰富的家常菜",
+        "coverEmoji": "🍳",
+        "totalTime": 15,
+        "difficulty": "简单",
+        "servings": 2,
+        "ingredients": [
+            "西红柿 3 个（约 400g）",
+            "鸡蛋 4 个",
+            "小葱 2 根",
+            "盐 1 茶匙",
+            "糖 1/2 茶匙",
+            "食用油 2 汤匙",
+            "料酒 少许"
+        ],
+        "steps": [
+            {
+                "number": 1,
+                "description": "西红柿洗净，切成小块。如果喜欢口感细腻，可以先用开水烫一下去皮。",
+                "time": 3,
+                "timerLabel": "准备食材"
+            },
+            {
+                "number": 2,
+                "description": "鸡蛋打入碗中，加入少许盐和料酒，充分打散备用。",
+                "time": 2,
+                "timerLabel": "打蛋"
+            },
+            {
+                "number": 3,
+                "description": "小葱切成葱花，葱白和葱绿分开。",
+                "time": 1,
+                "timerLabel": "切葱"
+            },
+            {
+                "number": 4,
+                "description": "热锅凉油，油热后倒入蛋液，用筷子快速划散，炒至凝固后盛出备用。",
+                "time": 2,
+                "timerLabel": "炒蛋"
+            },
+            {
+                "number": 5,
+                "description": "锅中再加少许油，放入葱白爆香，倒入西红柿块翻炒。",
+                "time": 2,
+                "timerLabel": "炒西红柿"
+            },
+            {
+                "number": 6,
+                "description": "炒至西红柿出汁后，加入盐和糖调味。",
+                "time": 1,
+                "timerLabel": "调味"
+            },
+            {
+                "number": 7,
+                "description": "倒入炒好的鸡蛋，快速翻炒均匀，撒上葱绿即可出锅。",
+                "time": 1,
+                "timerLabel": "混合出锅"
+            }
+        ],
+        "tips": [
+            "炒蛋时油要热，这样鸡蛋才会蓬松",
+            "喜欢汤汁多的可以加一点番茄酱",
+            "糖可以中和西红柿的酸味，但不要放太多",
+            "鸡蛋中加入少许料酒可以去腥增香"
+        ]
+    }
+}

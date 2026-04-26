@@ -10,6 +10,20 @@
     <div class="app-container">
         <!-- 首页 - 食材输入 -->
         <section id="home-page" class="page active">
+            <!-- 位置和天气信息 - 左上角紧凑布局 -->
+            <div class="weather-compact" id="weather-compact">
+                <div class="weather-left">
+                    <span id="location-text" class="location-compact">📍 获取位置中...</span>
+                    <span class="weather-divider">|</span>
+                    <span class="weather-compact-info">
+                        <span id="weather-icon-compact" class="weather-icon-compact">🌤️</span>
+                        <span id="weather-text-compact" class="weather-text-compact">加载中</span>
+                        <span id="temperature-text-compact" class="temperature-compact"></span>
+                    </span>
+                </div>
+                <button id="refresh-weather" class="btn-icon-compact">🔄</button>
+            </div>
+
             <div class="chinese-header">
                 <div class="decoration-line">
                     <span class="decoration-icon">❖</span>
@@ -19,6 +33,18 @@
                 <div class="decoration-line">
                     <span class="decoration-icon">❖</span>
                 </div>
+            </div>
+
+            <!-- Demo 模式选择 -->
+            <div class="demo-section chinese-card">
+                <label class="demo-label">
+                    <input type="checkbox" id="demo-mode">
+                    <span class="demo-text">
+                        <span class="demo-icon">📖</span>
+                        演示模式
+                    </span>
+                </label>
+                <p class="demo-hint">选择演示模式将按预设示例展示食谱流程</p>
             </div>
 
             <div class="input-section chinese-card">
@@ -148,26 +174,10 @@
                 </div>
             </div>
 
-            <!-- 位置和天气信息 -->
-            <div class="weather-section chinese-card">
-                <div class="weather-content">
-                    <div class="location-info">
-                        <span id="location-text">📍 获取位置中...</span>
-                        <button id="refresh-weather" class="btn-icon">🔄</button>
-                    </div>
-                    <div class="weather-display">
-                        <span class="weather-icon" id="weather-icon">🌤️</span>
-                        <div class="weather-details">
-                            <span id="weather-text">加载中...</span>
-                            <span id="temperature-text"></span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 生成按钮 -->
-            <button id="generate-recipe" class="btn btn-chinese-primary btn-large">
-                ✨ 开始烹任
+            <!-- 生成按钮 - 水墨风格 -->
+            <button id="generate-recipe" class="btn btn-ink btn-large">
+                <span class="ink-icon">✦</span>
+                <span class="ink-text">开始烹饪</span>
             </button>
 
             <!-- 装饰元素 -->

@@ -286,6 +286,105 @@ body {
     letter-spacing: 3px;
 }
 
+/* 水墨风格按钮 */
+.btn-ink {
+    background: linear-gradient(135deg, #1a1a1a 0%, #3a3a3a 100%);
+    color: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-ink::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.5s;
+}
+
+.btn-ink:hover::before {
+    left: 100%;
+}
+
+.btn-ink:hover {
+    background: linear-gradient(135deg, #000000 0%, #2a2a2a 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.btn-ink .ink-icon {
+    font-size: 1.2rem;
+    animation: inkPulse 2s ease infinite;
+}
+
+@keyframes inkPulse {
+    0%, 100% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+.btn-ink .ink-text {
+    letter-spacing: 4px;
+    font-weight: 500;
+}
+
+/* Demo 模式样式 */
+.demo-section {
+    background: var(--rice-paper-dark);
+    border: 1px solid var(--chinese-gold-light);
+}
+
+.demo-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: var(--radius-sm);
+    transition: all 0.3s;
+}
+
+.demo-label:hover {
+    background: rgba(212, 175, 55, 0.1);
+}
+
+.demo-label input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--chinese-black);
+}
+
+.demo-text {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--chinese-black);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    letter-spacing: 2px;
+}
+
+.demo-icon {
+    font-size: 1.2rem;
+}
+
+.demo-hint {
+    font-size: 0.85rem;
+    color: var(--chinese-grey);
+    margin-top: 8px;
+    padding-left: 36px;
+    line-height: 1.6;
+}
+
 .btn-circle {
     width: 36px;
     height: 36px;
@@ -445,52 +544,82 @@ body {
     font-size: 0.9rem;
 }
 
-/* ==================== 天气区域 ==================== */
-.weather-section {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    border: none;
-}
-
-.weather-section::before {
-    display: none;
-}
-
-.weather-content {
-    color: white;
-}
-
-.location-info {
+/* ==================== 天气区域 - 紧凑布局 ==================== */
+.weather-compact {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 10px;
-    font-size: 0.9rem;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius-sm);
+    padding: 6px 10px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    z-index: 10;
 }
 
-.weather-display {
+.weather-left {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: var(--chinese-grey);
 }
 
-.weather-icon {
-    font-size: 2rem;
+.location-compact {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 120px;
 }
 
-.weather-details {
+.weather-divider {
+    color: var(--chinese-gold);
+    opacity: 0.5;
+}
+
+.weather-compact-info {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    gap: 4px;
 }
 
-#weather-text {
-    font-size: 0.95rem;
+.weather-icon-compact {
+    font-size: 1rem;
+}
+
+.weather-text-compact {
     font-weight: 500;
 }
 
-#temperature-text {
-    font-size: 1.2rem;
+.temperature-compact {
     font-weight: 700;
-    opacity: 0.9;
+    color: var(--chinese-red);
+}
+
+.btn-icon-compact {
+    background: none;
+    border: none;
+    font-size: 0.9rem;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: var(--radius-sm);
+    transition: all 0.3s;
+    opacity: 0.7;
+}
+
+.btn-icon-compact:hover {
+    background: rgba(212, 175, 55, 0.2);
+    opacity: 1;
+}
+
+/* 原天气区域样式保留但隐藏 */
+.weather-section {
+    display: none;
 }
 
 /* ==================== 装饰元素 ==================== */
