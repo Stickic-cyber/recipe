@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 智能食谱</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 首页 - 食材输入 -->
+        <section id="home-page" class="page active">
+            <div class="chinese-header">
+                <div class="decoration-line">
+                    <span class="decoration-icon">❖</span>
+                </div>
+                <h1>食谱</h1>
+                <p class="subtitle">寻味 · 知膳 · 品人生</p>
+                <div class="decoration-line">
+                    <span class="decoration-icon">❖</span>
+                </div>
+            </div>
+
+            <div class="input-section chinese-card">
+                <!-- 食材文字输入 -->
+                <div class="ingredient-input">
+                    <label for="ingredients">
+                        <span class="label-icon">🥬</span>
+                        食材入馔
+                    </label>
+                    <textarea id="ingredients" placeholder="例如：鸡蛋、西红柿、青椒、鸡肉..."></textarea>
+                </div>
+
+                <!-- 拍照识别 -->
+                <div class="camera-section">
+                    <label>
+                        <span class="label-icon">📷</span>
+                        拍照识材
+                    </label>
+                    <div class="camera-container">
+                        <video id="camera-preview" style="display: none;"></video>
+                        <canvas id="camera-canvas" style="display: none;"></canvas>
+                        <img id="photo-preview" alt="照片预览">
+                        <div class="camera-buttons">
+                            <button id="open-camera" class="btn btn-chinese-secondary">
+                                打开相机
+                            </button>
+                            <button id="take-photo" class="btn btn-chinese-primary" style="display: none;">
+                                拍照
+                            </button>
+                            <button id="retake-photo" class="btn btn-chinese-secondary" style="display: none;">
+                                重拍
+                            </button>
+                        </div>
+                        <input type="file" id="file-input" accept="image/*" capture="environment" style="display: none;">
+                    </div>
+                </div>
+
+                <!-- 上传按钮 -->
+                <button id="upload-btn" class="btn btn-chinese-outline">
+                    📁 从相册选择
+                </button>
+            </div>
+
+            <!-- 偏好设置 -->
+            <div class="preferences-section chinese-card">
+                <h3>
+                    <span class="label-icon">📋</span>
+                    口味偏好
+                </h3>
+
+                <div class="preference-grid">
+                    <div class="preference-item">
+                        <label>人数</label>
+                        <div class="servings-control">
+                            <button id="decrease-servings" class="btn-circle">−</button>
+                            <span id="servings-display">2</span>
+                            <button id="increase-servings" class="btn-circle">+</button>
+                        </div>
+                    </div>
+
+                    <div class="preference-item">
+                        <label>饮食限制</label>
+                        <select id="dietary">
+                            <option value="">无限制</option>
+                            <option value="vegetarian">素食</option>
+                            <option value="vegan">纯素</option>
+                            <option value="low-carb">低碳水</option>
+                            <option value="gluten-free">无麸质</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="preference-grid">
+                    <div class="preference-item">
+                        <label>难度</label>
+                        <select id="difficulty">
+                            <option value="any">任意</option>
+                            <option value="easy">简单</option>
+                            <option value="medium">中等</option>
+                            <option value="hard">困难</option>
+                        </select>
+                    </div>
+
+                    <div class="preference-item">
+                        <label>烹饪时间</label>
+                        <select id="cooking-time">
+                            <option value="any">任意</option>
+                            <option value="quick">快速（15 分钟内）</option>
+                            <option value="normal">正常（15-30 分钟）</option>
+                            <option value="long">慢煮（30 分钟以上）</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="preference-item">
+                    <label>口味</label>
+                    <div class="taste-tags">
+                        <label class="taste-tag">
+                            <input type="checkbox" id="spicy" value="spicy">
+                            <span class="tag-content">
+                                <span class="tag-icon">🌶️</span>
+                                <span class="tag-text">辛辣</span>
+                            </span>
+                        </label>
+                        <label class="taste-tag">
+                            <input type="checkbox" id="not-spicy" value="not-spicy">
+                            <span class="tag-content">
+                                <span class="tag-icon">😌</span>
+                                <span class="tag-text">清淡</span>
+                            </span>
+                        </label>
+                        <label class="taste-tag">
+                            <input type="checkbox" id="sweet" value="sweet">
+                            <span class="tag-content">
+                                <span class="tag-icon">🍯</span>
+                                <span class="tag-text">甘甜</span>
+                            </span>
+                        </label>
+                        <label class="taste-tag">
+                            <input type="checkbox" id="sour" value="sour">
+                            <span class="tag-content">
+                                <span class="tag-icon">🍋</span>
+                                <span class="tag-text">酸爽</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 位置和天气信息 -->
+            <div class="weather-section chinese-card">
+                <div class="weather-content">
+                    <div class="location-info">
+                        <span id="location-text">📍 获取位置中...</span>
+                        <button id="refresh-weather" class="btn-icon">🔄</button>
+                    </div>
+                    <div class="weather-display">
+                        <span class="weather-icon" id="weather-icon">🌤️</span>
+                        <div class="weather-details">
+                            <span id="weather-text">加载中...</span>
+                            <span id="temperature-text"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 生成按钮 -->
+            <button id="generate-recipe" class="btn btn-chinese-primary btn-large">
+                ✨ 开始烹任
+            </button>
+
+            <!-- 装饰元素 -->
+            <div class="page-decoration decoration-bottom">
+                <span>❖</span>
+            </div>
+        </section>
+
+        <!-- 食谱书页面 -->
+        <section id="recipe-book" class="page">
+            <div class="book-navigation">
+                <button id="back-home" class="btn-back">
+                    <span class="back-icon">←</span>
+                    <span class="back-text">返回</span>
+                </button>
+                <h2 class="book-title">今日食谱</h2>
+                <button id="save-recipe" class="btn-icon-chinese">💾</button>
+            </div>
+
+            <!-- 食谱书容器 - 左右页布局 -->
+            <div class="recipe-book-wrapper">
+                <div class="recipe-book">
+                    <div class="book-pages-container">
+                        <!-- 第 1 页：封面 -->
+                        <div class="book-page-row active" data-page="0">
+                            <div class="page left-page cover-page">
+                                <div class="page-inner">
+                                    <div class="cover-content">
+                                        <div class="cover-emoji" id="recipe-cover-emoji">🍽️</div>
+                                        <h1 class="cover-title" id="recipe-title">美味佳肴</h1>
+                                        <p class="cover-subtitle" id="recipe-subtitle">AI 精心为你定制</p>
+                                        <div class="cover-seal">
+                                            <span>食</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="page right-page cover-info-page">
+                                <div class="page-inner">
+                                    <div class="info-content">
+                                        <div class="info-row">
+                                            <span class="info-label">份量</span>
+                                            <span class="info-value" id="meta-servings">2 人份</span>
+                                        </div>
+                                        <div class="info-row">
+                                            <span class="info-label">用时</span>
+                                            <span class="info-value" id="meta-time">30 分钟</span>
+                                        </div>
+                                        <div class="info-row">
+                                            <span class="info-label">难度</span>
+                                            <span class="info-value" id="meta-difficulty">中等</span>
+                                        </div>
+                                        <div class="decoration-divider"></div>
+                                        <p class="intro-text">
+                                            此食谱由 AI 根据您的食材和口味偏好精心调配，
+                                            愿您享受烹饪之乐。
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 第 2 页：食材清单 -->
+                        <div class="book-page-row" data-page="1">
+                            <div class="page left-page ingredients-page">
+                                <div class="page-inner">
+                                    <h3 class="page-title">
+                                        <span class="title-icon">🛒</span>
+                                        所需食材
+                                    </h3>
+                                    <ul class="ingredient-list" id="recipe-ingredients">
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="page right-page ingredients-tips-page">
+                                <div class="page-inner">
+                                    <h3 class="page-title">
+                                        <span class="title-icon">💡</span>
+                                        烹饪小贴士
+                                    </h3>
+                                    <ul class="tips-list" id="recipe-tips">
+                                    </ul>
+                                    <div class="timer-preview" id="timer-preview">
+                                        <h4>⏱️ 计时步骤</h4>
+                                        <div id="preview-timers"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 动态步骤页面将通过 JS 插入 -->
+                    </div>
+                </div>
+
+                <!-- 翻页控制 -->
+                <div class="page-controls">
+                    <button id="prev-page-btn" class="btn-page-control" onclick="prevPage()">
+                        <span class="control-icon">◀</span>
+                        <span class="control-text">上一页</span>
+                    </button>
+                    <div class="page-indicator">
+                        <span id="current-page-num">1</span>
+                        <span class="indicator-divider">/</span>
+                        <span id="total-pages">3</span>
+                    </div>
+                    <button id="next-page-btn" class="btn-page-control" onclick="nextPage()">
+                        <span class="control-text">下一页</span>
+                        <span class="control-icon">▶</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 浮动计时器 -->
+            <div class="floating-timer chinese-timer" id="floating-timer" style="display: none;">
+                <div class="timer-header">
+                    <span class="timer-label" id="timer-label">炖煮</span>
+                    <button id="timer-close" class="btn-timer-close">✕</button>
+                </div>
+                <div class="timer-display">
+                    <span class="timer-time" id="timer-time">10:00</span>
+                </div>
+                <div class="timer-controls">
+                    <button id="timer-start-pause" class="btn-timer-control">⏸️</button>
+                    <button id="timer-reset" class="btn-timer-control">🔄</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 加载页面 -->
+        <section id="loading-page" class="page">
+            <div class="loading-content">
+                <div class="chinese-loading">
+                    <div class="loading-circle">
+                        <div class="circle-decoration"></div>
+                        <span class="loading-chef">👨‍🍳</span>
+                    </div>
+                    <div class="loading-dots-horizontal">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+                <h3>精心烹制中...</h3>
+                <p id="loading-text">分析食材与口味</p>
+                <div class="chinese-progress">
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

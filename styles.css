@@ -1,0 +1,1316 @@
+/* AI 食谱应用 - 中国风样式 */
+
+:root {
+    /* 中国传统配色 */
+    --chinese-red: #c41e3a;        /* 中国红 */
+    --chinese-red-dark: #8b0000;   /* 深红 */
+    --chinese-gold: #d4af37;       /* 金色 */
+    --chinese-gold-light: #f4e4ba; /* 浅金 */
+    --chinese-black: #1a1a1a;      /* 墨黑 */
+    --chinese-grey: #6b6b6b;       /* 灰色 */
+    --rice-paper: #f5f1e8;         /* 宣纸色 */
+    --rice-paper-dark: #e8e4d9;    /* 深宣纸 */
+    --jade-green: #00a86b;         /* 玉色 */
+    --ink-blue: #2c3e50;           /* 墨蓝 */
+
+    --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.12);
+    --shadow-strong: 0 8px 32px rgba(0, 0, 0, 0.16);
+
+    --radius-lg: 12px;
+    --radius-sm: 6px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+    background: linear-gradient(180deg, #f5f1e8 0%, #e8e4d9 100%);
+    min-height: 100vh;
+    color: var(--chinese-black);
+    line-height: 1.8;
+}
+
+.app-container {
+    max-width: 520px;
+    margin: 0 auto;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* 页面管理 */
+.page {
+    display: none;
+    padding: 20px 16px;
+    animation: fadeIn 0.4s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* ==================== 中国风头部 ==================== */
+.chinese-header {
+    text-align: center;
+    padding: 25px 0 15px;
+}
+
+.chinese-header h1 {
+    font-size: 2.8rem;
+    color: var(--chinese-red);
+    font-weight: 400;
+    letter-spacing: 8px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    font-family: 'Noto Serif SC', 'Songti SC', serif;
+}
+
+.subtitle {
+    color: var(--chinese-grey);
+    font-size: 0.95rem;
+    letter-spacing: 4px;
+    margin-top: 8px;
+    font-weight: 300;
+}
+
+.decoration-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 12px 0;
+}
+
+.decoration-line::before,
+.decoration-line::after {
+    content: '';
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--chinese-gold), transparent);
+    margin: 0 10px;
+}
+
+.decoration-icon {
+    color: var(--chinese-gold);
+    font-size: 1rem;
+}
+
+/* ==================== 卡片样式 ==================== */
+.chinese-card {
+    background: var(--rice-paper);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    position: relative;
+}
+
+.chinese-card::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    border: 1px solid rgba(212, 175, 55, 0.08);
+    border-radius: calc(var(--radius-lg) - 4px);
+    pointer-events: none;
+}
+
+/* ==================== 输入区域 ==================== */
+.input-section {
+    background: var(--rice-paper);
+}
+
+.ingredient-input {
+    margin-bottom: 16px;
+}
+
+.ingredient-input label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--chinese-black);
+    font-size: 0.95rem;
+    letter-spacing: 2px;
+}
+
+.label-icon {
+    margin-right: 6px;
+}
+
+#ingredients {
+    width: 100%;
+    min-height: 90px;
+    border: 2px solid var(--chinese-gold-light);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    font-size: 0.95rem;
+    resize: vertical;
+    background: #faf8f0;
+    font-family: inherit;
+    transition: all 0.3s;
+}
+
+#ingredients:focus {
+    outline: none;
+    border-color: var(--chinese-gold);
+    background: #fffef9;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+}
+
+#ingredients::placeholder {
+    color: var(--chinese-grey);
+}
+
+/* 相机区域 */
+.camera-section {
+    margin-bottom: 12px;
+}
+
+.camera-section label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    letter-spacing: 2px;
+}
+
+.camera-container {
+    position: relative;
+    background: #faf8f0;
+    border-radius: var(--radius-sm);
+    padding: 15px;
+    text-align: center;
+    border: 1px dashed var(--chinese-gold-light);
+}
+
+.camera-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+#camera-preview, #camera-canvas {
+    width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--chinese-gold-light);
+}
+
+#photo-preview {
+    max-width: 100%;
+    max-height: 280px;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--chinese-gold-light);
+    display: none;
+}
+
+#photo-preview.visible {
+    display: block;
+}
+
+/* ==================== 按钮样式 ==================== */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: inherit;
+    letter-spacing: 1px;
+}
+
+.btn-chinese-primary {
+    background: var(--chinese-red);
+    color: white;
+    box-shadow: 0 2px 8px rgba(196, 30, 58, 0.3);
+}
+
+.btn-chinese-primary:hover {
+    background: var(--chinese-red-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(196, 30, 58, 0.4);
+}
+
+.btn-chinese-secondary {
+    background: var(--chinese-gold-light);
+    color: var(--chinese-black);
+}
+
+.btn-chinese-secondary:hover {
+    background: var(--chinese-gold);
+    color: white;
+}
+
+.btn-chinese-outline {
+    background: transparent;
+    border: 2px solid var(--chinese-gold);
+    color: var(--chinese-black);
+    width: 100%;
+    margin-top: 10px;
+}
+
+.btn-chinese-outline:hover {
+    background: var(--chinese-gold);
+    color: white;
+}
+
+.btn-large {
+    width: 100%;
+    padding: 14px;
+    font-size: 1.05rem;
+    margin-top: 20px;
+    letter-spacing: 3px;
+}
+
+.btn-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--chinese-gold);
+    background: var(--rice-paper);
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    color: var(--chinese-black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-circle:hover {
+    border-color: var(--chinese-red);
+    color: var(--chinese-red);
+    background: rgba(196, 30, 58, 0.05);
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: var(--radius-sm);
+    transition: background 0.3s;
+    opacity: 0.7;
+}
+
+.btn-icon:hover {
+    background: rgba(212, 175, 55, 0.2);
+    opacity: 1;
+}
+
+.btn-icon-chinese {
+    background: var(--rice-paper-dark);
+    border: 1px solid var(--chinese-gold-light);
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    transition: all 0.3s;
+}
+
+.btn-icon-chinese:hover {
+    background: var(--chinese-gold-light);
+}
+
+/* ==================== 偏好设置 ==================== */
+.preferences-section h3 {
+    margin-bottom: 15px;
+    color: var(--chinese-black);
+    font-size: 1rem;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.preference-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.preference-item {
+    margin-bottom: 12px;
+}
+
+.preference-item label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: var(--chinese-grey);
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+.servings-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#servings-display {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--chinese-red);
+    min-width: 40px;
+    text-align: center;
+    font-family: 'Noto Serif SC', serif;
+}
+
+.preference-item select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--chinese-gold-light);
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    background: #faf8f0;
+    color: var(--chinese-black);
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.preference-item select:focus {
+    outline: none;
+    border-color: var(--chinese-gold);
+    background: #fffef9;
+}
+
+/* 口味标签 */
+.taste-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.taste-tag {
+    position: relative;
+    cursor: pointer;
+}
+
+.taste-tag input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.tag-content {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    background: #faf8f0;
+    border: 1px solid var(--chinese-gold-light);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    transition: all 0.3s;
+    letter-spacing: 1px;
+}
+
+.taste-tag:hover .tag-content {
+    border-color: var(--chinese-gold);
+    background: var(--chinese-gold-light);
+}
+
+.taste-tag input:checked + .tag-content {
+    background: var(--chinese-red);
+    color: white;
+    border-color: var(--chinese-red);
+}
+
+.tag-icon {
+    font-size: 0.9rem;
+}
+
+/* ==================== 天气区域 ==================== */
+.weather-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+}
+
+.weather-section::before {
+    display: none;
+}
+
+.weather-content {
+    color: white;
+}
+
+.location-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+}
+
+.weather-display {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.weather-icon {
+    font-size: 2rem;
+}
+
+.weather-details {
+    display: flex;
+    flex-direction: column;
+}
+
+#weather-text {
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+#temperature-text {
+    font-size: 1.2rem;
+    font-weight: 700;
+    opacity: 0.9;
+}
+
+/* ==================== 装饰元素 ==================== */
+.page-decoration {
+    text-align: center;
+    padding: 15px;
+    opacity: 0.5;
+}
+
+.decoration-bottom {
+    margin-top: 20px;
+}
+
+.decoration-bottom span {
+    color: var(--chinese-gold);
+    font-size: 0.8rem;
+}
+
+/* ==================== 食谱书样式 ==================== */
+.book-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 5px 15px;
+}
+
+.btn-back {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--chinese-grey);
+    font-size: 0.9rem;
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    transition: all 0.3s;
+    font-family: inherit;
+}
+
+.btn-back:hover {
+    background: var(--rice-paper-dark);
+    color: var(--chinese-red);
+}
+
+.back-icon {
+    font-size: 1.2rem;
+}
+
+.book-title {
+    font-size: 1.1rem;
+    color: var(--chinese-black);
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+/* 食谱书容器 */
+.recipe-book-wrapper {
+    background: var(--rice-paper-dark);
+    border-radius: var(--radius-lg);
+    padding: 15px;
+    box-shadow: var(--shadow-medium);
+}
+
+.recipe-book {
+    background: var(--rice-paper);
+    border-radius: calc(var(--radius-lg) - 4px);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+}
+
+.book-pages-container {
+    position: relative;
+}
+
+/* 书页行 - 左右页布局 */
+.book-page-row {
+    display: none;
+    animation: pageFade 0.5s ease;
+}
+
+.book-page-row.active {
+    display: flex;
+}
+
+@keyframes pageFade {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* 左右页 */
+.page {
+    flex: 1;
+    min-height: 280px;
+    padding: 20px 16px;
+    position: relative;
+}
+
+.left-page {
+    border-right: 1px solid rgba(212, 175, 55, 0.2);
+    background: linear-gradient(to right, rgba(212, 175, 55, 0.03), transparent);
+}
+
+.right-page {
+    background: linear-gradient(to left, rgba(212, 175, 55, 0.03), transparent);
+}
+
+.page-inner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 封面页 */
+.cover-page {
+    background: linear-gradient(135deg, var(--chinese-red) 0%, #8b0000 100%);
+}
+
+.cover-content {
+    text-align: center;
+    padding: 30px 15px;
+    color: white;
+}
+
+.cover-emoji {
+    font-size: 4rem;
+    margin-bottom: 15px;
+}
+
+.cover-title {
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    letter-spacing: 4px;
+    font-family: 'Noto Serif SC', serif;
+}
+
+.cover-subtitle {
+    font-size: 0.85rem;
+    opacity: 0.85;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.cover-seal {
+    display: inline-block;
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-radius: 8px;
+    line-height: 46px;
+    font-size: 1.4rem;
+    color: white;
+    font-family: 'Noto Serif SC', serif;
+}
+
+/* 信息页 */
+.info-content {
+    padding: 15px 10px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--chinese-gold-light);
+}
+
+.info-row:last-of-type {
+    border-bottom: none;
+}
+
+.info-label {
+    color: var(--chinese-grey);
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+}
+
+.info-value {
+    color: var(--chinese-black);
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.decoration-divider {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--chinese-gold), transparent);
+    margin: 15px 0;
+}
+
+.intro-text {
+    font-size: 0.85rem;
+    color: var(--chinese-grey);
+    line-height: 2;
+    text-align: justify;
+}
+
+/* 页面标题 */
+.page-title {
+    font-size: 1.05rem;
+    color: var(--chinese-black);
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--chinese-gold);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.title-icon {
+    font-size: 1.1rem;
+}
+
+/* 食材列表 */
+.ingredient-list {
+    list-style: none;
+    padding: 0;
+    flex: 1;
+}
+
+.ingredient-list li {
+    padding: 10px 8px;
+    border-bottom: 1px dashed var(--chinese-gold-light);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+}
+
+.ingredient-list li:last-child {
+    border-bottom: none;
+}
+
+.ingredient-list li::before {
+    content: '●';
+    color: var(--chinese-red);
+    font-size: 0.5rem;
+}
+
+/* 小贴士列表 */
+.tips-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 15px;
+}
+
+.tips-list li {
+    padding: 8px 10px 8px 25px;
+    position: relative;
+    font-size: 0.85rem;
+    color: var(--chinese-grey);
+    line-height: 1.8;
+}
+
+.tips-list li::before {
+    content: '💡';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    font-size: 0.8rem;
+}
+
+/* 计时器预览 */
+.timer-preview {
+    background: #faf8f0;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--chinese-gold-light);
+}
+
+.timer-preview h4 {
+    font-size: 0.85rem;
+    color: var(--chinese-grey);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+#preview-timers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.timer-chip {
+    background: var(--chinese-gold-light);
+    color: var(--chinese-black);
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+/* ==================== 翻页控制 ==================== */
+.page-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 10px 10px;
+}
+
+.btn-page-control {
+    background: var(--rice-paper);
+    border: 1px solid var(--chinese-gold-light);
+    color: var(--chinese-black);
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+    font-family: inherit;
+}
+
+.btn-page-control:hover {
+    background: var(--chinese-gold-light);
+    border-color: var(--chinese-gold);
+}
+
+.control-icon {
+    font-size: 0.8rem;
+}
+
+.page-indicator {
+    font-size: 0.9rem;
+    color: var(--chinese-grey);
+    font-family: 'Noto Serif SC', serif;
+}
+
+.indicator-divider {
+    margin: 0 8px;
+    opacity: 0.5;
+}
+
+#current-page-num,
+#total-pages {
+    color: var(--chinese-red);
+    font-weight: 600;
+}
+
+/* ==================== 浮动计时器 ==================== */
+.chinese-timer {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(26, 26, 26, 0.95);
+    color: var(--rice-paper);
+    border-radius: var(--radius-lg);
+    padding: 12px 18px;
+    min-width: 200px;
+    box-shadow: var(--shadow-strong);
+    z-index: 1000;
+    border: 1px solid var(--chinese-gold);
+}
+
+.timer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.timer-label {
+    font-size: 0.8rem;
+    color: var(--chinese-gold);
+    letter-spacing: 1px;
+}
+
+.btn-timer-close {
+    background: none;
+    border: none;
+    color: var(--rice-paper);
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 2px;
+    opacity: 0.7;
+}
+
+.btn-timer-close:hover {
+    opacity: 1;
+}
+
+.timer-display {
+    text-align: center;
+    margin: 4px 0;
+}
+
+.timer-time {
+    font-size: 1.8rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: white;
+    font-family: 'Courier New', monospace;
+}
+
+.timer-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.btn-timer-control {
+    background: var(--chinese-gold-light);
+    border: none;
+    color: var(--chinese-black);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.btn-timer-control:hover {
+    background: var(--chinese-gold);
+    color: white;
+}
+
+/* ==================== 加载页面 ==================== */
+#loading-page {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: linear-gradient(180deg, var(--rice-paper) 0%, var(--rice-paper-dark) 100%);
+}
+
+#loading-page.active {
+    display: flex;
+}
+
+.loading-content {
+    text-align: center;
+}
+
+.chinese-loading {
+    margin-bottom: 30px;
+}
+
+.loading-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--chinese-red) 0%, var(--chinese-red-dark) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    position: relative;
+    animation: rotate 3s linear infinite;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.circle-decoration {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+}
+
+.loading-chef {
+    font-size: 2.5rem;
+    animation: counterRotate 3s linear infinite;
+}
+
+@keyframes counterRotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(-360deg);
+    }
+}
+
+.loading-dots-horizontal {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.loading-dots-horizontal span {
+    width: 8px;
+    height: 8px;
+    background: var(--chinese-gold);
+    border-radius: 50%;
+    animation: pulseHorizontal 1.4s ease-in-out infinite;
+}
+
+.loading-dots-horizontal span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.loading-dots-horizontal span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes pulseHorizontal {
+    0%, 80%, 100% {
+        transform: scale(0.6);
+        opacity: 0.5;
+    }
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.loading-content h3 {
+    font-size: 1.2rem;
+    color: var(--chinese-black);
+    margin-bottom: 8px;
+    letter-spacing: 3px;
+    font-weight: 500;
+}
+
+#loading-text {
+    color: var(--chinese-grey);
+    margin-bottom: 25px;
+    font-size: 0.9rem;
+}
+
+.chinese-progress {
+    width: 200px;
+    margin: 0 auto;
+}
+
+.progress-track {
+    background: rgba(212, 175, 55, 0.2);
+    height: 4px;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    background: linear-gradient(90deg, var(--chinese-gold) 0%, var(--chinese-red) 100%);
+    height: 100%;
+    width: 0%;
+    transition: width 0.4s ease;
+    border-radius: 2px;
+}
+
+/* ==================== 横屏优化 ==================== */
+@media (orientation: landscape) and (min-width: 768px) {
+    .app-container {
+        max-width: 900px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 30px;
+    }
+
+    .page {
+        width: 100%;
+    }
+
+    /* 首页横屏布局 */
+    #home-page.active {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 16px;
+        justify-content: center;
+        align-items: flex-start;
+    }
+
+    #home-page .chinese-header {
+        width: 100%;
+        padding: 10px 0 20px;
+    }
+
+    #home-page .input-section {
+        flex: 1;
+        min-width: 280px;
+        margin-bottom: 0;
+    }
+
+    #home-page .preferences-section {
+        flex: 1;
+        min-width: 280px;
+        margin-bottom: 0;
+    }
+
+    #home-page .weather-section {
+        width: 100%;
+        order: 3;
+    }
+
+    #home-page .btn-large {
+        width: 100%;
+        order: 4;
+    }
+
+    /* 食谱书横屏布局 - 并排显示左右页 */
+    .recipe-book-wrapper {
+        width: 100%;
+        max-width: 800px;
+    }
+
+    .recipe-book {
+        display: flex;
+    }
+
+    .book-page-row.active {
+        display: flex;
+    }
+
+    .page {
+        min-height: 350px;
+        padding: 25px 20px;
+    }
+
+    .cover-title {
+        font-size: 1.8rem;
+    }
+
+    .cover-emoji {
+        font-size: 5rem;
+    }
+}
+
+/* 小屏幕优化 */
+@media (max-width: 380px) {
+    .chinese-header h1 {
+        font-size: 2.2rem;
+        letter-spacing: 4px;
+    }
+
+    .preference-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page {
+        min-height: 240px;
+        padding: 15px 12px;
+    }
+
+    .cover-title {
+        font-size: 1.4rem;
+    }
+
+    .cover-emoji {
+        font-size: 3rem;
+    }
+}
+
+/* ==================== 步骤页面样式 ==================== */
+.step-description {
+    font-size: 0.95rem;
+    line-height: 2;
+    color: var(--chinese-black);
+    flex: 1;
+    text-align: justify;
+}
+
+.step-timer-box {
+    background: #faf8f0;
+    border: 1px solid var(--chinese-gold-light);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.step-timer-label {
+    font-size: 0.85rem;
+    color: var(--chinese-grey);
+    font-weight: 500;
+}
+
+.btn-timer-start {
+    background: var(--chinese-red);
+    color: white;
+    border: none;
+    padding: 6px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: inherit;
+    white-space: nowrap;
+}
+
+.btn-timer-start:hover {
+    background: var(--chinese-red-dark);
+    transform: translateY(-1px);
+}
+
+.btn-timer-start.running {
+    background: var(--jade-green);
+}
+
+.empty-step-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--chinese-grey);
+    font-size: 0.9rem;
+    font-style: italic;
+    opacity: 0.6;
+}
+
+/* 完成页样式 */
+.completion-page-inner {
+    background: linear-gradient(135deg, #a8e6cf 0%, #88d8b0 100%);
+}
+
+.completion-content {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--chinese-black);
+}
+
+.completion-emoji {
+    font-size: 5rem;
+    margin-bottom: 10px;
+    animation: celebration 1s ease infinite;
+}
+
+@keyframes celebration {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+    }
+    25% {
+        transform: scale(1.1) rotate(-5deg);
+    }
+    75% {
+        transform: scale(1.1) rotate(5deg);
+    }
+}
+
+.completion-title {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--chinese-red);
+    margin-bottom: 10px;
+    letter-spacing: 4px;
+}
+
+.completion-text {
+    font-size: 0.95rem;
+    color: var(--chinese-grey);
+    margin-bottom: 20px;
+}
+
+.completion-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.completion-buttons {
+    width: 100%;
+    max-width: 280px;
+}
+
+.completion-buttons .btn-chinese-outline {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+/* ==================== 暗色模式 ==================== */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --rice-paper: #2a2a2a;
+        --rice-paper-dark: #1f1f1f;
+        --chinese-black: #e8e4d9;
+        --chinese-grey: #aaa;
+    }
+
+    body {
+        background: linear-gradient(180deg, #1a1a1a 0%, #2a2a2a 100%);
+    }
+
+    #ingredients,
+    .preference-item select {
+        background: #333;
+        border-color: #444;
+        color: var(--chinese-black);
+    }
+
+    .tag-content {
+        background: #333;
+    }
+
+    .taste-tag:hover .tag-content {
+        background: #444;
+    }
+}
